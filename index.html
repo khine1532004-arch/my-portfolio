@@ -119,7 +119,7 @@
                 <!-- Profile Photo Card -->
                 <div class="md:col-span-4 flex flex-col items-center text-center">
                     <div class="w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-linen-200 dark:border-stone-700 shadow-inner bg-linen-100 dark:bg-stone-800 mb-4">
-                      <img src="./photo_2026-11-27 21.36.17.jpeg" alt="Khine Myat Thwin" class="w-full h-full object-cover">
+                        <img src="./profile.jpeg" alt="Khine Myat Thwin" class="w-full h-full object-cover">
                     </div>
                     <h2 class="font-bold text-lg text-linen-900 dark:text-white">Khine Myat Thwin</h2>
                     <p class="text-xs text-warmClay-600 dark:text-warmClay-400 font-semibold mt-0.5">B.Ed. Student • EDI Program</p>
@@ -525,38 +525,28 @@
                     </div>
                 </div>
 
-                <!-- Simple Contact Message Box -->
+                <!-- Direct Email Callout Card -->
                 <div class="lg:col-span-7">
-                    <div class="bg-white dark:bg-[#1e1916] rounded-3xl p-6 sm:p-8 border border-linen-200 dark:border-stone-800 shadow-sm">
-                        <h3 class="text-lg font-bold text-linen-900 dark:text-white mb-4">Send a Message</h3>
-                        
-                        <!-- Working FormSubmit Form -->
-                        <form action="https://formsubmit.co/khine1532004@gmail.com" method="POST" class="space-y-4">
-                            <!-- Optional FormSubmit Settings -->
-                            <input type="hidden" name="_subject" value="New Portfolio Message!">
-                            <input type="hidden" name="_captcha" value="false">
+                    <div class="bg-white dark:bg-[#1e1916] rounded-3xl p-6 sm:p-10 border border-linen-200 dark:border-stone-800 shadow-sm flex flex-col justify-center space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warmClay-100 dark:bg-stone-800 text-warmClay-700 dark:text-warmClay-400 text-xs font-semibold w-fit">
+                            <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                            <span>Direct Inquiries</span>
+                        </span>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="nameInput" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Your Name</label>
-                                    <input type="text" id="nameInput" name="name" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl bg-linen-50 dark:bg-stone-900 border border-linen-200 dark:border-stone-700 text-xs text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-warmClay-500">
-                                </div>
-                                <div>
-                                    <label for="emailInput" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Your Email</label>
-                                    <input type="email" id="emailInput" name="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-linen-50 dark:bg-stone-900 border border-linen-200 dark:border-stone-700 text-xs text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-warmClay-500">
-                                </div>
-                            </div>
+                        <h3 class="text-xl font-bold text-linen-900 dark:text-white">
+                            Get In Touch
+                        </h3>
 
-                            <div>
-                                <label for="messageInput" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Message</label>
-                                <textarea id="messageInput" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-linen-50 dark:bg-stone-900 border border-linen-200 dark:border-stone-700 text-xs text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-warmClay-500 resize-none"></textarea>
-                            </div>
+                        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            If you would like to contact me, discuss educational projects, or explore further work together, please email me directly at:
+                        </p>
 
-                            <button type="submit" id="submitBtn" class="px-6 py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition shadow-sm flex items-center gap-2">
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
-                                <span>Send Message</span>
-                            </button>
-                        </form>
+                        <div class="pt-2">
+                            <a href="mailto:khine1532004@gmail.com" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-warmClay-600 hover:bg-warmClay-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm">
+                                <i class="fa-solid fa-envelope text-sm"></i>
+                                <span>Email khine1532004@gmail.com</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
