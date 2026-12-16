@@ -149,7 +149,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- 1. SOe103 (OPEN) -->
-                <div data-status="available" data-pdf-key="soe103" class="course-card rounded-3xl p-6 bg-white dark:bg-[#1e1916] border-2 border-warmClay-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+                <div data-status="available" class="course-card rounded-3xl p-6 bg-white dark:bg-[#1e1916] border-2 border-warmClay-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden group">
                     <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
                         Available
                     </div>
@@ -170,7 +170,9 @@
                         <!-- Embedded PDF View -->
                         <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                             <div class="relative w-full aspect-[4/3]">
-                                <embed data-pdf-embed="soe103" src="SOe103_Journal_2.pdf" type="application/pdf" class="absolute inset-0 w-full h-full bg-white dark:bg-stone-900">
+                                <object data="SOe103_Journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
+                                    <embed src="SOe103_Journal.pdf" type="application/pdf" class="w-full h-full">
+                                </object>
                             </div>
                         </div>
 
@@ -180,12 +182,12 @@
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800 space-y-2">
-                        <button type="button" onclick="openJournalByKey('soe103', 'Inclusive & Intercultural Education (SOe103) — Reflective Learning Journal')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
+                        <button type="button" onclick="openBookModal('Inclusive & Intercultural Education (SOe103) — Reflective Learning Journal', 'SOe103_Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-expand text-xs"></i>
                             <span>View Journal / Full Screen</span>
                         </button>
                         <div class="text-center">
-                            <a data-pdf-link="soe103" href="SOe103_Journal_2.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                            <a href="SOe103_Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
                                 Open PDF in new tab
                             </a>
                         </div>
@@ -193,7 +195,7 @@
                 </div>
 
                 <!-- 2. School and Educational Institution (OPEN) -->
-                <div data-status="available" data-pdf-key="school" class="course-card rounded-3xl p-6 bg-white dark:bg-[#1e1916] border-2 border-warmClay-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+                <div data-status="available" class="course-card rounded-3xl p-6 bg-white dark:bg-[#1e1916] border-2 border-warmClay-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden group">
                     <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
                         Available
                     </div>
@@ -214,7 +216,9 @@
                         <!-- Embedded PDF View -->
                         <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                             <div class="relative w-full aspect-[4/3]">
-                                <embed data-pdf-embed="school" src="School & Institutions Journal_2.pdf" type="application/pdf" class="absolute inset-0 w-full h-full bg-white dark:bg-stone-900">
+                                <object data="School & Institutions Journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
+                                    <embed src="School & Institutions Journal.pdf" type="application/pdf" class="w-full h-full">
+                                </object>
                             </div>
                         </div>
 
@@ -223,12 +227,12 @@
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800 space-y-2">
-                        <button type="button" onclick="openJournalByKey('school', 'School and Institution — Reflective Field Trip Diary')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
+                        <button type="button" onclick="openBookModal('School and Institution — Reflective Field Trip Diary', 'School & Institutions Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-expand text-xs"></i>
                             <span>View Journal / Full Screen</span>
                         </button>
                         <div class="text-center">
-                            <a data-pdf-link="school" href="School & Institutions Journal_2.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                            <a href="School & Institutions Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
                                 Open PDF in new tab
                             </a>
                         </div>
@@ -581,7 +585,9 @@
 
             <!-- Modal Content Area -->
             <div class="flex-1 bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center p-2 sm:p-4 text-center relative">
-                <embed id="modalPdfEmbed" src="" type="application/pdf" class="w-full h-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
+                <object id="modalPdfObject" data="" type="application/pdf" class="w-full h-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800">
+                    <embed id="modalPdfEmbed" src="" type="application/pdf" class="w-full h-full">
+                </object>
             </div>
         </div>
     </div>
@@ -593,77 +599,16 @@
 
     <!-- Interactive Scripts -->
     <script>
-        const JOURNAL_CANDIDATES = {
-            soe103: [
-                'SOe103_Journal_2.pdf',
-                'SOe103_Journal.pdf',
-                'SOe103%20Journal_2.pdf',
-                'SOe103 Journal_2.pdf',
-                'SOe103%20Journal.pdf',
-                'SOe103 Journal.pdf'
-            ],
-            school: [
-                'School & Institutions Journal_2.pdf',
-                'School%20%26%20Institutions%20Journal_2.pdf',
-                'School_and_Institutions_Journal_2.pdf',
-                'School_and_Institutions_Journal.pdf',
-                'School%20%26%20Institutions%20Journal.pdf',
-                'School & Institutions Journal.pdf',
-                'School_and_Institution_Journal.pdf'
-            ]
-        };
-
-        const resolvedJournalPaths = {};
-
-        async function resolveJournalPath(key) {
-            if (resolvedJournalPaths[key]) {
-                return resolvedJournalPaths[key];
-            }
-            const candidates = JOURNAL_CANDIDATES[key] || [];
-            if (window.location.protocol !== 'file:') {
-                for (const candidate of candidates) {
-                    try {
-                        const encoded = encodeURI(candidate);
-                        const response = await fetch(encoded, { method: 'HEAD' });
-                        if (response.ok) {
-                            resolvedJournalPaths[key] = encoded;
-                            return encoded;
-                        }
-                    } catch (_) {
-                        // Try next candidate
-                    }
-                }
-            }
-            const fallback = encodeURI(candidates[0] || '');
-            resolvedJournalPaths[key] = fallback;
-            return fallback;
-        }
-
-        async function initJournalFrames() {
-            for (const key of Object.keys(JOURNAL_CANDIDATES)) {
-                const path = await resolveJournalPath(key);
-                document.querySelectorAll(`[data-pdf-embed="${key}"]`).forEach((el) => {
-                    el.setAttribute('src', path);
-                });
-                document.querySelectorAll(`[data-pdf-link="${key}"]`).forEach((link) => {
-                    link.setAttribute('href', path);
-                });
-            }
-        }
-
         const bookModal = document.getElementById('bookModal');
+        const modalPdfObject = document.getElementById('modalPdfObject');
         const modalPdfEmbed = document.getElementById('modalPdfEmbed');
         const modalDirectLink = document.getElementById('modalDirectLink');
 
-        async function openJournalByKey(key, title) {
-            const file = await resolveJournalPath(key);
-            openBookModal(title, file);
-        }
-
         function openBookModal(title, pdfPath) {
-            const file = pdfPath || 'SOe103_Journal_2.pdf';
+            const file = pdfPath || 'SOe103_Journal.pdf';
             document.getElementById('modalCourseTitle').textContent = title;
             modalDirectLink.href = file;
+            modalPdfObject.data = file;
             modalPdfEmbed.setAttribute('src', file);
             bookModal.classList.remove('hidden');
             bookModal.classList.add('flex');
@@ -672,6 +617,7 @@
         function closeBookModal() {
             bookModal.classList.add('hidden');
             bookModal.classList.remove('flex');
+            modalPdfObject.data = '';
             modalPdfEmbed.setAttribute('src', '');
             modalDirectLink.href = '#';
         }
@@ -753,10 +699,7 @@
                 toast.classList.remove('translate-y-0', 'opacity-100');
             }, 3000);
         }
-
-        initJournalFrames();
     </script>
 </body>
-</html>
 </html>
            
