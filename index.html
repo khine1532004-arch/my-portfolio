@@ -46,7 +46,7 @@
 <body class="bg-linen-50 text-linen-900 dark:bg-[#151210] dark:text-[#ede6de] antialiased transition-colors min-h-screen flex flex-col justify-between">
 
     <!-- Toast Notification -->
-    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-linen-900 text-white dark:bg-white dark:text-linen-900 px-5 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-xs font-medium">
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-linen-900 text-white dark:bg-white dark:text-linen-900 px-5 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-xs font-medium">
         <i class="fa-solid fa-circle-check text-warmClay-500"></i>
         <span id="toastMessage">Notification</span>
     </div>
@@ -68,7 +68,7 @@
                 <a href="#intro" class="hover:text-warmClay-600 transition-colors">About</a>
                 <a href="#courses" class="hover:text-warmClay-600 transition-colors">Course Journals</a>
                 <a href="#contact" class="hover:text-warmClay-600 transition-colors">Contact</a>
-                <button id="themeToggle" aria-label="Toggle theme" class="w-8 h-8 rounded-lg border border-linen-200 dark:border-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-linen-100 dark:hover:bg-stone-800 transition">
+                <button id="themeToggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-lg border border-linen-200 dark:border-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-linen-100 dark:hover:bg-stone-800 transition">
                     <i class="fa-solid fa-moon dark:hidden text-xs"></i>
                     <i class="fa-solid fa-sun hidden dark:inline text-xs"></i>
                 </button>
@@ -81,7 +81,7 @@
         <!-- INTRO & PROFILE CARD -->
         <section id="intro" class="bg-white dark:bg-[#1e1916] rounded-3xl p-6 sm:p-10 border border-linen-200 dark:border-stone-800 shadow-sm">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                
+
                 <!-- Main Introduction Text -->
                 <div class="md:col-span-8 space-y-4">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warmClay-100 dark:bg-stone-800 text-warmClay-700 dark:text-warmClay-400 text-xs font-semibold">
@@ -157,6 +157,9 @@
                         <h3 class="text-base font-bold text-stone-900 dark:text-white mt-3 leading-snug">
                             Inclusive education and intercultural education
                         </h3>
+                        <p class="text-xs font-semibold text-warmClay-700 dark:text-warmClay-400 mt-1">
+                            Journal: Inclusive &amp; Intercultural Education (SOe103) — Reflective Learning Journal
+                        </p>
                         <p class="text-xs text-stone-600 dark:text-stone-400 mt-2 leading-relaxed">
                             Foundations of inclusive pedagogy, barrier identification, intercultural dialogue, and equity frameworks.
                         </p>
@@ -165,9 +168,10 @@
                         <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                             <div class="relative w-full aspect-[4/3]">
                                 <object data="SOe103_Journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
-                                    <iframe src="SOe103_Journal.pdf" class="w-full h-full border-0">
-                                        <p class="text-xs p-4">Your browser does not support inline PDFs. <a href="SOe103_Journal.pdf" class="text-warmClay-600 underline">Click here to download.</a></p>
-                                    </iframe>
+                                    <div class="p-4 text-xs text-stone-600 dark:text-stone-300 flex flex-col items-center justify-center h-full gap-2 text-center">
+                                        <span>Inline PDF preview is unavailable in this browser.</span>
+                                        <a href="SOe103_Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-warmClay-600 font-semibold underline">Open Inclusive &amp; Intercultural Education (SOe103) — Reflective Learning Journal</a>
+                                    </div>
                                 </object>
                             </div>
                         </div>
@@ -177,11 +181,16 @@
                             <div><strong class="text-warmClay-600">Instructors:</strong> Dr. Zdeněk Janík, Dr. Jozef Miškolci, Dr. Markéta Košatková</div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800">
-                        <button onclick="openBookModal('Inclusive education and intercultural education (SOe103)', 'SOe103_Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
+                    <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800 space-y-2">
+                        <button type="button" onclick="openBookModal('Inclusive & Intercultural Education (SOe103) — Reflective Learning Journal', 'SOe103_Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-expand text-xs"></i>
                             <span>View Full Screen</span>
                         </button>
+                        <div class="text-center">
+                            <a href="SOe103_Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                                Open PDF in new tab
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -197,19 +206,39 @@
                         <h3 class="text-base font-bold text-stone-900 dark:text-white mt-3 leading-snug">
                             School and educational institution
                         </h3>
+                        <p class="text-xs font-semibold text-warmClay-700 dark:text-warmClay-400 mt-1">
+                            Journal: School and Institution — Reflective Field Trip Diary
+                        </p>
                         <p class="text-xs text-stone-600 dark:text-stone-400 mt-2 leading-relaxed">
                             Exploration of school systems, institutional environments, and classroom diversity through direct observation visits across local educational centers.
                         </p>
+
+                        <!-- Embedded PDF View -->
+                        <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
+                            <div class="relative w-full aspect-[4/3]">
+                                <object data="School%20%26%20Institutions%20Journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
+                                    <div class="p-4 text-xs text-stone-600 dark:text-stone-300 flex flex-col items-center justify-center h-full gap-2 text-center">
+                                        <span>Inline PDF preview is unavailable in this browser.</span>
+                                        <a href="School%20%26%20Institutions%20Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-warmClay-600 font-semibold underline">Open School and Institution — Reflective Field Trip Diary</a>
+                                    </div>
+                                </object>
+                            </div>
+                        </div>
 
                         <div class="mt-4 p-3 rounded-xl bg-linen-50 dark:bg-stone-900 border border-linen-200 dark:border-stone-800 text-[11px] text-stone-700 dark:text-stone-300 space-y-1">
                             <div><strong class="text-warmClay-600">Contents:</strong> Observational Competencies, Field Trip Diary Artifacts, Reflective Notes, Future Application</div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800">
-                        <button onclick="openBookModal('School and Educational Institution', 'SOe103_Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
+                    <div class="mt-6 pt-4 border-t border-linen-100 dark:border-stone-800 space-y-2">
+                        <button type="button" onclick="openBookModal('School and Institution — Reflective Field Trip Diary', 'School%20%26%20Institutions%20Journal.pdf')" class="w-full py-2.5 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-book-open text-xs"></i>
                             <span>View Learning Journal</span>
                         </button>
+                        <div class="text-center">
+                            <a href="School%20%26%20Institutions%20Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                                Open PDF in new tab
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -257,29 +286,7 @@
                     </div>
                 </div>
 
-                <!-- 5. Optional: Personal and Social Education (UPCOMING) -->
-                <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
-                    <div>
-                        <div class="flex items-center justify-between text-stone-400">
-                            <span class="text-[10px] uppercase font-bold">Upcoming Optional</span>
-                            <i class="fa-solid fa-lock text-xs"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-stone-700 dark:text-stone-300 mt-3 leading-snug">
-                            Optional: Personal and Social Education
-                        </h3>
-                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
-                            Personal development, social awareness, and inclusive classroom group dynamics (or Education for All / Specific Learning Disability).
-                        </p>
-                        <div class="mt-4 p-3 rounded-xl bg-white/60 dark:bg-stone-900/60 border border-linen-200/60 dark:border-stone-800 text-[11px] text-stone-500 space-y-1">
-                            <div><strong class="text-stone-600 dark:text-stone-400">Planned Contents:</strong> Adaptive Strategy Artifacts, Reflection, Case Analysis</div>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">
-                        Upcoming Curriculum
-                    </div>
-                </div>
-
-                <!-- 6. Self-experience preparation (UPCOMING) -->
+                <!-- 5. Self-experience preparation (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -293,7 +300,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 7. Introduction to Project Management (UPCOMING) -->
+                <!-- 6. Introduction to Project Management (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -307,7 +314,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 8. Research in Education (UPCOMING) -->
+                <!-- 7. Research in Education (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -321,7 +328,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 9. Intercultural Pedagogy (UPCOMING) -->
+                <!-- 8. Intercultural Pedagogy (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -335,7 +342,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 10. Teaching Assistant Practicum & COIL (UPCOMING) -->
+                <!-- 9. Teaching Assistant Practicum & COIL (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Practicum &amp; COIL</span>
@@ -349,7 +356,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Practicum</div>
                 </div>
 
-                <!-- 11. Internationalization practices (UPCOMING) -->
+                <!-- 10. Internationalization practices (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -363,7 +370,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 12. International Teaching Practice (UPCOMING) -->
+                <!-- 11. International Teaching Practice (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Practicum</span>
@@ -377,7 +384,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Practicum</div>
                 </div>
 
-                <!-- 13. Edupreneurship (UPCOMING) -->
+                <!-- 12. Edupreneurship (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -391,7 +398,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 14. Reflective Experiential Learning (UPCOMING) -->
+                <!-- 13. Reflective Experiential Learning (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -405,7 +412,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 15. Project writing (UPCOMING) -->
+                <!-- 14. Project writing (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -419,7 +426,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 16. Global learning and social justice (UPCOMING) -->
+                <!-- 15. Global learning and social justice (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -433,7 +440,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 17. Project completion (UPCOMING) -->
+                <!-- 16. Project completion (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Capstone</span>
@@ -447,7 +454,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 18. Project presentation and peer-review (UPCOMING) -->
+                <!-- 17. Project presentation and peer-review (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Capstone</span>
@@ -461,7 +468,7 @@
                     <div class="mt-4 pt-3 border-t border-linen-200 dark:border-stone-800 text-[11px] text-stone-400 font-medium">Upcoming Curriculum</div>
                 </div>
 
-                <!-- 19. Current Approaches and Theories (UPCOMING) -->
+                <!-- 18. Current Approaches and Theories (UPCOMING) -->
                 <div class="rounded-3xl p-6 bg-linen-100/50 dark:bg-[#191513] border border-dashed border-linen-200 dark:border-stone-800 flex flex-col justify-between opacity-75">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-stone-400">Upcoming Course</span>
@@ -481,7 +488,7 @@
         <!-- CONTACT SECTION -->
         <section id="contact" class="py-10 border-t border-linen-200 dark:border-stone-800">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
+
                 <!-- Contact Info Column -->
                 <div class="lg:col-span-5 space-y-4">
                     <span class="text-xs uppercase font-bold tracking-widest text-warmClay-600 dark:text-warmClay-500">Inquiries</span>
@@ -556,25 +563,34 @@
     </main>
 
     <!-- PDF VIEWER MODAL -->
-    <div id="bookModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-[#1c1815] w-full max-w-5xl h-[88vh] rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-linen-200 dark:border-stone-700">
             <!-- Modal Top Bar -->
-            <div class="p-4 px-6 border-b border-linen-200 dark:border-stone-800 flex items-center justify-between bg-linen-50 dark:bg-[#171412]">
+            <div class="p-4 px-6 border-b border-linen-200 dark:border-stone-800 flex items-center justify-between bg-linen-50 dark:bg-[#171412] gap-4">
                 <div>
                     <span class="text-[10px] uppercase tracking-wider font-bold text-warmClay-600" id="modalCourseBadge">Learning Journal</span>
                     <h4 class="text-base font-bold text-stone-900 dark:text-white" id="modalCourseTitle">Course Volume</h4>
                 </div>
-                <button onclick="closeBookModal()" class="w-8 h-8 rounded-full bg-linen-200 dark:bg-stone-800 hover:bg-warmClay-600 hover:text-white transition flex items-center justify-center text-stone-600 dark:text-stone-300">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
+                <div class="flex items-center gap-3">
+                    <a id="modalDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-warmClay-600 hover:underline hidden sm:inline-flex items-center gap-1">
+                        <span>New Tab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    </a>
+                    <button type="button" onclick="closeBookModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-linen-200 dark:bg-stone-800 hover:bg-warmClay-600 hover:text-white transition flex items-center justify-center text-stone-600 dark:text-stone-300">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Modal Content Area -->
             <div class="flex-1 bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center p-2 sm:p-4 text-center">
                 <object id="modalPdfObject" data="" type="application/pdf" class="w-full h-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800">
-                    <iframe id="modalPdfIframe" src="" class="w-full h-full border-0">
-                        <p class="text-xs">Your browser does not support inline PDFs.</p>
-                    </iframe>
+                    <div class="p-6 text-xs text-stone-600 dark:text-stone-300 flex flex-col items-center justify-center h-full gap-3">
+                        <p>Your browser does not support inline PDFs.</p>
+                        <a id="modalFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-warmClay-600 text-white font-semibold">
+                            Download / Open PDF
+                        </a>
+                    </div>
                 </object>
             </div>
         </div>
@@ -587,24 +603,41 @@
 
     <!-- Interactive Scripts -->
     <script>
+        const bookModal = document.getElementById('bookModal');
+        const modalPdfObject = document.getElementById('modalPdfObject');
+        const modalDirectLink = document.getElementById('modalDirectLink');
+        const modalFallbackLink = document.getElementById('modalFallbackLink');
+
         // Modal Controls
         function openBookModal(title, pdfPath) {
-            document.getElementById('modalCourseTitle').textContent = title;
             const file = pdfPath || 'SOe103_Journal.pdf';
-            document.getElementById('modalPdfObject').data = file;
-            document.getElementById('modalPdfIframe').src = file;
-            document.getElementById('bookModal').classList.remove('hidden');
+            document.getElementById('modalCourseTitle').textContent = title;
+            modalPdfObject.data = file;
+            modalDirectLink.href = file;
+            modalFallbackLink.href = file;
+            bookModal.classList.remove('hidden');
+            bookModal.classList.add('flex');
         }
 
         function closeBookModal() {
-            document.getElementById('bookModal').classList.add('hidden');
-            document.getElementById('modalPdfObject').data = '';
-            document.getElementById('modalPdfIframe').src = '';
+            bookModal.classList.add('hidden');
+            bookModal.classList.remove('flex');
+            modalPdfObject.data = '';
+            modalDirectLink.href = '#';
+            modalFallbackLink.href = '#';
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target === bookModal) {
+                closeBookModal();
+            }
         }
 
         // Close on ESC
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeBookModal();
+            if (e.key === 'Escape' && !bookModal.classList.contains('hidden')) {
+                closeBookModal();
+            }
         });
 
         // Dark/Light Theme Toggle
@@ -635,4 +668,5 @@
     </script>
 </body>
 </html>
+
            
