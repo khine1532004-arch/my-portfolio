@@ -170,7 +170,7 @@
                         <!-- Embedded PDF View -->
                         <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                             <div class="relative w-full aspect-[4/3]">
-                                <iframe data-pdf-frame="soe103" title="Inclusive & Intercultural Education (SOe103) Journal Preview" class="absolute inset-0 w-full h-full border-0 bg-white dark:bg-stone-900"></iframe>
+                                <embed data-pdf-embed="soe103" src="SOe103_Journal_2.pdf" type="application/pdf" class="absolute inset-0 w-full h-full bg-white dark:bg-stone-900">
                             </div>
                         </div>
 
@@ -185,7 +185,7 @@
                             <span>View Journal / Full Screen</span>
                         </button>
                         <div class="text-center">
-                            <a data-pdf-link="soe103" href="SOe103_Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                            <a data-pdf-link="soe103" href="SOe103_Journal_2.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
                                 Open PDF in new tab
                             </a>
                         </div>
@@ -214,7 +214,7 @@
                         <!-- Embedded PDF View -->
                         <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                             <div class="relative w-full aspect-[4/3]">
-                                <iframe data-pdf-frame="school" title="School and Institution Reflective Field Trip Diary Preview" class="absolute inset-0 w-full h-full border-0 bg-white dark:bg-stone-900"></iframe>
+                                <embed data-pdf-embed="school" src="School & Institutions Journal_2.pdf" type="application/pdf" class="absolute inset-0 w-full h-full bg-white dark:bg-stone-900">
                             </div>
                         </div>
 
@@ -228,7 +228,7 @@
                             <span>View Journal / Full Screen</span>
                         </button>
                         <div class="text-center">
-                            <a data-pdf-link="school" href="School_and_Institutions_Journal.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
+                            <a data-pdf-link="school" href="School & Institutions Journal_2.pdf" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:text-warmClay-600 underline">
                                 Open PDF in new tab
                             </a>
                         </div>
@@ -581,13 +581,7 @@
 
             <!-- Modal Content Area -->
             <div class="flex-1 bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center p-2 sm:p-4 text-center relative">
-                <iframe id="modalPdfFrame" title="PDF Journal Viewer" class="w-full h-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900"></iframe>
-                <div id="modalFallbackBox" class="hidden p-6 text-xs text-stone-600 dark:text-stone-300 flex-col items-center justify-center gap-3">
-                    <p>This browser could not display the PDF inline (or the file was not found at the expected path).</p>
-                    <a id="modalFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-warmClay-600 text-white font-semibold">
-                        Open PDF in New Tab
-                    </a>
-                </div>
+                <embed id="modalPdfEmbed" src="" type="application/pdf" class="w-full h-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
             </div>
         </div>
     </div>
@@ -599,14 +593,19 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Candidate filenames per journal so renaming with spaces or underscores still works
         const JOURNAL_CANDIDATES = {
             soe103: [
+                'SOe103_Journal_2.pdf',
                 'SOe103_Journal.pdf',
+                'SOe103%20Journal_2.pdf',
+                'SOe103 Journal_2.pdf',
                 'SOe103%20Journal.pdf',
                 'SOe103 Journal.pdf'
             ],
             school: [
+                'School & Institutions Journal_2.pdf',
+                'School%20%26%20Institutions%20Journal_2.pdf',
+                'School_and_Institutions_Journal_2.pdf',
                 'School_and_Institutions_Journal.pdf',
                 'School%20%26%20Institutions%20Journal.pdf',
                 'School & Institutions Journal.pdf',
@@ -621,18 +620,21 @@
                 return resolvedJournalPaths[key];
             }
             const candidates = JOURNAL_CANDIDATES[key] || [];
-            for (const candidate of candidates) {
-                try {
-                    const response = await fetch(candidate, { method: 'HEAD' });
-                    if (response.ok) {
-                        resolvedJournalPaths[key] = candidate;
-                        return candidate;
+            if (window.location.protocol !== 'file:') {
+                for (const candidate of candidates) {
+                    try {
+                        const encoded = encodeURI(candidate);
+                        const response = await fetch(encoded, { method: 'HEAD' });
+                        if (response.ok) {
+                            resolvedJournalPaths[key] = encoded;
+                            return encoded;
+                        }
+                    } catch (_) {
+                        // Try next candidate
                     }
-                } catch (_) {
-                    // When opened via file:// or offline, HEAD may throw; fall back to first candidate
                 }
             }
-            const fallback = candidates[0] || '';
+            const fallback = encodeURI(candidates[0] || '');
             resolvedJournalPaths[key] = fallback;
             return fallback;
         }
@@ -640,20 +642,18 @@
         async function initJournalFrames() {
             for (const key of Object.keys(JOURNAL_CANDIDATES)) {
                 const path = await resolveJournalPath(key);
-                document.querySelectorAll(`[data-pdf-frame="${key}"]`).forEach((frame) => {
-                    frame.src = path;
+                document.querySelectorAll(`[data-pdf-embed="${key}"]`).forEach((el) => {
+                    el.setAttribute('src', path);
                 });
                 document.querySelectorAll(`[data-pdf-link="${key}"]`).forEach((link) => {
-                    link.href = path;
+                    link.setAttribute('href', path);
                 });
             }
         }
 
         const bookModal = document.getElementById('bookModal');
-        const modalPdfFrame = document.getElementById('modalPdfFrame');
-        const modalFallbackBox = document.getElementById('modalFallbackBox');
+        const modalPdfEmbed = document.getElementById('modalPdfEmbed');
         const modalDirectLink = document.getElementById('modalDirectLink');
-        const modalFallbackLink = document.getElementById('modalFallbackLink');
 
         async function openJournalByKey(key, title) {
             const file = await resolveJournalPath(key);
@@ -661,14 +661,10 @@
         }
 
         function openBookModal(title, pdfPath) {
-            const file = pdfPath || 'SOe103_Journal.pdf';
+            const file = pdfPath || 'SOe103_Journal_2.pdf';
             document.getElementById('modalCourseTitle').textContent = title;
             modalDirectLink.href = file;
-            modalFallbackLink.href = file;
-            modalFallbackBox.classList.add('hidden');
-            modalFallbackBox.classList.remove('flex');
-            modalPdfFrame.classList.remove('hidden');
-            modalPdfFrame.src = file;
+            modalPdfEmbed.setAttribute('src', file);
             bookModal.classList.remove('hidden');
             bookModal.classList.add('flex');
         }
@@ -676,9 +672,8 @@
         function closeBookModal() {
             bookModal.classList.add('hidden');
             bookModal.classList.remove('flex');
-            modalPdfFrame.src = '';
+            modalPdfEmbed.setAttribute('src', '');
             modalDirectLink.href = '#';
-            modalFallbackLink.href = '#';
         }
 
         function handleBackdropClick(event) {
@@ -762,5 +757,6 @@
         initJournalFrames();
     </script>
 </body>
+</html>
 </html>
            
