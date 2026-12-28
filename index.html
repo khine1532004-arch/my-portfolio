@@ -221,8 +221,8 @@
     <!-- Header Navigation -->
     <header class="sticky top-0 z-40 bg-linen-50/95 dark:bg-[#14110f]/95 border-b border-linen-200 dark:border-stone-800 transition-colors shadow-[0_1px_12px_rgba(0,0,0,0.03)]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#intro" class="flex items-center space-x-3 group">
-                <div class="w-9 h-9 rounded-xl bg-warmClay-600 text-white flex items-center justify-center font-bold text-base shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+            <a id="brandHomeLink" href="#intro" class="flex items-center space-x-3 group">
+                <div id="ktLogoBadge" class="w-9 h-9 rounded-xl bg-warmClay-600 text-white flex items-center justify-center font-bold text-base shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
                     KT
                 </div>
                 <div>
@@ -238,7 +238,6 @@
                 <a href="#portfolio-hub" data-section="experience" onclick="openCategory('experience', true); return false;" class="nav-link hover:text-warmClay-600 transition-colors">Experience</a>
                 <a href="#portfolio-hub" data-section="certifications" onclick="openCategory('certifications', true); return false;" class="nav-link hover:text-warmClay-600 transition-colors">Certifications &amp; Diplomas</a>
                 <a href="#portfolio-hub" data-section="goals" onclick="openCategory('goals', true); return false;" class="nav-link hover:text-warmClay-600 transition-colors">Future Goals</a>
-                <a href="#documents" data-section="documents" class="nav-link hover:text-warmClay-600 transition-colors">Documents</a>
                 <a href="#contact" data-section="contact" class="nav-link hover:text-warmClay-600 transition-colors">Contact</a>
                 <button id="themeToggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-lg border border-linen-200 dark:border-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-linen-100 dark:hover:bg-stone-800 transition-all duration-300 active:scale-90">
                     <i class="fa-solid fa-moon dark:hidden text-xs"></i>
@@ -265,7 +264,6 @@
             <a href="#portfolio-hub" onclick="openCategory('experience', true); toggleMobileMenu(false); return false;" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">Experience in Education</a>
             <a href="#portfolio-hub" onclick="openCategory('certifications', true); toggleMobileMenu(false); return false;" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">Other Certifications &amp; Diplomas</a>
             <a href="#portfolio-hub" onclick="openCategory('goals', true); toggleMobileMenu(false); return false;" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">Future Goals</a>
-            <a href="#documents" onclick="toggleMobileMenu(false)" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">Documents</a>
             <a href="#contact" onclick="toggleMobileMenu(false)" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">Contact</a>
         </div>
     </header>
@@ -820,8 +818,6 @@
 
             <!-- =========================================================
                  EXPANDABLE PANEL 2: EXPERIENCES IN THE EDUCATION FIELD
-                 Subcategory 1: Previous Experience in the Education Field (with PDF Journals)
-                 Subcategory 2: University Field Observation & Future Upcoming Practicum in Education
                  ========================================================= -->
             <div id="panel-experience" class="category-panel hidden space-y-9 pt-4">
                 <div class="bg-white/95 dark:bg-[#1c1815]/95 rounded-2xl px-5 py-4 border border-[#2e7d6b]/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -834,7 +830,7 @@
                     </button>
                 </div>
 
-                <!-- SUB-CATEGORY A: PREVIOUS EXPERIENCE IN THE EDUCATION FIELD (PROMINENT & DISTINCT) -->
+                <!-- SUB-CATEGORY A: PREVIOUS EXPERIENCE IN THE EDUCATION FIELD -->
                 <div class="rounded-3xl p-5 sm:p-7 bg-warmClay-50/90 dark:bg-[#211b17] border-2 border-warmClay-600/50 shadow-sm space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-warmClay-200 dark:border-stone-700">
                         <div class="flex items-center gap-3">
@@ -893,7 +889,6 @@
                                     </ul>
                                 </div>
 
-                                <!-- Embedded PDF Journal Preview (Save PDF as thailand-journal.pdf) -->
                                 <div class="rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                                     <div class="relative w-full aspect-[4/3]">
                                         <object data="thailand-journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
@@ -957,7 +952,6 @@
                                     </ul>
                                 </div>
 
-                                <!-- Embedded PDF Journal Preview (Save PDF as ged-journal.pdf) -->
                                 <div class="rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                                     <div class="relative w-full aspect-[4/3]">
                                         <object data="ged-journal.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
@@ -987,7 +981,7 @@
                     </div>
                 </div>
 
-                <!-- SUB-CATEGORY B: UNIVERSITY FIELD OBSERVATION & FUTURE UPCOMING PRACTICUM IN EDUCATION (PROMINENT & DISTINCT) -->
+                <!-- SUB-CATEGORY B: UNIVERSITY FIELD OBSERVATION & FUTURE UPCOMING PRACTICUM IN EDUCATION -->
                 <div class="rounded-3xl p-5 sm:p-7 bg-emerald-50/75 dark:bg-[#17211e] border-2 border-[#2e7d6b]/55 shadow-sm space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-emerald-200 dark:border-stone-700">
                         <div class="flex items-center gap-3">
@@ -1117,10 +1111,6 @@
 
             <!-- =========================================================
                  EXPANDABLE PANEL 3: OTHER CERTIFICATIONS & DIPLOMAS
-                 Equal card sizes across all 3 credentials (Earliest to Latest):
-                 1. TEFL Certificate
-                 2. Introduction to Early Childhood Development
-                 3. Bachelor in Computer Science (Online, University of the People)
                  ========================================================= -->
             <div id="panel-certifications" class="category-panel hidden space-y-6 pt-4">
                 <div class="bg-white/95 dark:bg-[#1c1815]/95 rounded-2xl px-5 py-4 border border-[#3d5a80]/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1169,7 +1159,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Embedded PDF Certificate Preview (Save PDF as tefl-certificate.pdf) -->
                             <div class="rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                                 <div class="relative w-full aspect-[4/3]">
                                     <object data="tefl-certificate.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
@@ -1230,7 +1219,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Embedded PDF Certificate Preview (Save PDF as ecd-certificate.pdf) -->
                             <div class="rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-stone-100 dark:bg-stone-900">
                                 <div class="relative w-full aspect-[4/3]">
                                     <object data="ecd-certificate.pdf" type="application/pdf" class="absolute inset-0 w-full h-full">
@@ -1291,7 +1279,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Visual Program Overview Card matching the 4:3 preview height of the other two cards -->
                             <div class="rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 shadow-sm bg-gradient-to-br from-emerald-50 via-linen-50 to-sky-50 dark:from-stone-900 dark:via-[#17211e] dark:to-stone-900">
                                 <div class="relative w-full aspect-[4/3] flex flex-col items-center justify-center p-5 text-center space-y-2">
                                     <div class="w-12 h-12 rounded-2xl bg-[#2e7d6b] text-white flex items-center justify-center shadow-sm">
@@ -1418,15 +1405,15 @@
 
         </section>
 
-        <!-- PUBLIC DOCUMENTS -->
-        <section id="documents" class="reveal py-10 border-t border-linen-200 dark:border-stone-800">
+        <!-- PUBLIC DOCUMENTS (HIDDEN FOR GUESTS) -->
+        <section id="documents" hidden class="hidden" aria-hidden="true">
             <div class="space-y-5">
                 <div>
                     <span class="text-xs uppercase font-bold tracking-widest text-warmClay-600 dark:text-warmClay-500">Resources</span>
                     <h2 class="mt-1 text-2xl font-bold text-linen-900 dark:text-white">Documents</h2>
                     <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">View or download publicly available documents.</p>
                 </div>
-                <p id="documentsStatus" role="status" aria-live="polite" class="text-sm text-stone-600 dark:text-stone-400">Loading documents…</p>
+                <p id="documentsStatus" role="status" aria-live="polite" class="text-sm text-stone-600 dark:text-stone-400"></p>
                 <div id="documentsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
         </section>
@@ -1545,72 +1532,6 @@
     <footer class="relative z-10 border-t border-linen-200 dark:border-stone-800 py-6 bg-linen-100/95 dark:bg-[#120f0e]/95 text-xs text-stone-500 text-center">
         <span>Khine Myat Thwin &bull; Bachelor in Education for Diversity and Inclusion (EDI) &bull; Masaryk University</span>
     </footer>
-
-    <script>
-        async function loadPublicDocuments() {
-            const list = document.getElementById('documentsList');
-            const status = document.getElementById('documentsStatus');
-
-            try {
-                const response = await fetch('./data/documents.json');
-                if (!response.ok) throw new Error('Unable to load documents');
-
-                const data = await response.json();
-                if (!Array.isArray(data.items)) throw new Error('Invalid documents data');
-
-                const items = data.items.filter(item => item && typeof item.title === 'string' && item.title.trim());
-                items.forEach(item => {
-                    if (typeof item.url !== 'string' || !item.url.trim()) return;
-
-                    let url;
-                    try {
-                        url = new URL(item.url, document.baseURI);
-                    } catch {
-                        console.warn('Skipped a document with an invalid URL.');
-                        return;
-                    }
-                    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-                        console.warn('Skipped a document with an unsupported URL protocol.');
-                        return;
-                    }
-
-                    const card = document.createElement('article');
-                    card.className = 'rounded-2xl p-5 bg-white dark:bg-[#1c1815] border border-linen-200 dark:border-stone-800 shadow-sm';
-
-                    const title = document.createElement('h3');
-                    title.className = 'text-lg font-bold text-linen-900 dark:text-white';
-                    title.textContent = item.title.trim();
-                    card.appendChild(title);
-
-                    if (typeof item.description === 'string' && item.description.trim()) {
-                        const description = document.createElement('p');
-                        description.className = 'mt-2 text-sm text-stone-600 dark:text-stone-400';
-                        description.textContent = item.description.trim();
-                        card.appendChild(description);
-                    }
-
-                    const link = document.createElement('a');
-                    link.className = 'mt-4 inline-flex items-center gap-2 text-sm font-semibold text-warmClay-600 dark:text-warmClay-400 hover:underline';
-                    link.href = url.href;
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
-                    link.textContent = 'View or download';
-                    card.appendChild(link);
-                    list.appendChild(card);
-                });
-
-                status.textContent = list.childElementCount
-                    ? ''
-                    : 'No documents are available yet.';
-                status.hidden = list.childElementCount > 0;
-            } catch (error) {
-                status.textContent = 'Documents are temporarily unavailable.';
-                console.error('Could not load public documents:', error);
-            }
-        }
-
-        loadPublicDocuments();
-    </script>
 
     <!-- Interactive Scripts -->
     <script>
@@ -1848,7 +1769,35 @@
         })();
 
         /* =========================================
-           4-CATEGORY HUB TOGGLE (COURSES, EXPERIENCE, CERTIFICATIONS & DIPLOMAS, GOALS)
+           SECRET TRIPLE-CLICK ON KT LOGO -> ./admin/
+           ========================================= */
+        (function initSecretAdminTrigger() {
+            const brandLink = document.getElementById('brandHomeLink');
+            if (!brandLink) return;
+
+            let clickCount = 0;
+            let clickTimer = null;
+
+            brandLink.addEventListener('click', (event) => {
+                clickCount += 1;
+                clearTimeout(clickTimer);
+
+                if (clickCount === 3) {
+                    event.preventDefault();
+                    clickCount = 0;
+                    triggerToast('Opening admin portal…');
+                    window.location.href = './admin/';
+                    return;
+                }
+
+                clickTimer = setTimeout(() => {
+                    clickCount = 0;
+                }, 650);
+            });
+        })();
+
+        /* =========================================
+           4-CATEGORY HUB TOGGLE
            ========================================= */
         const categories = ['academics', 'experience', 'certifications', 'goals'];
         const defaultLabels = {
@@ -2016,7 +1965,7 @@
         // Scroll Progress Bar + Header Scroll-Spy
         const scrollProgress = document.getElementById('scrollProgress');
         const navLinks = document.querySelectorAll('.nav-link[data-section]');
-        const trackedSections = ['intro', 'portfolio-hub', 'documents', 'contact'].map(id => document.getElementById(id));
+        const trackedSections = ['intro', 'portfolio-hub', 'contact'].map(id => document.getElementById(id));
         let scrollTicking = false;
 
         function updateScrollUI() {
