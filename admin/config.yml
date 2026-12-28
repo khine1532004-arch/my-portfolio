@@ -1,0 +1,30 @@
+backend:
+  name: github
+  repo: khine1532004-arch/my-portfolio
+  branch: main
+
+media_folder: uploads
+public_folder: uploads
+
+collections:
+  - name: documents
+    label: Documents
+    files:
+      - name: documents
+        label: Public Documents
+        file: data/documents.json
+        fields:
+          - label: Items
+            name: items
+            widget: list
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Description
+                name: description
+                widget: text
+                required: false
+              - label: Document file
+                name: url
+                widget: file
