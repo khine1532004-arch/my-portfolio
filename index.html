@@ -257,6 +257,18 @@
             </div>
         </div>
 
+        <div id="ownerModeBar" class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="ownerModeStatus" class="font-semibold text-stone-500 dark:text-stone-400">Viewer Mode</span>
+            <div class="flex items-center gap-2">
+                <button id="ownerSignIn" type="button" class="px-3 py-1.5 rounded-lg border border-linen-200 dark:border-stone-700 hover:bg-linen-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 font-semibold transition">
+                    Owner sign in
+                </button>
+                <button id="ownerSignOut" type="button" class="hidden px-3 py-1.5 rounded-lg border border-linen-200 dark:border-stone-700 hover:bg-linen-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 font-semibold transition">
+                    Sign out
+                </button>
+            </div>
+        </div>
+
         <!-- Mobile Dropdown -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-linen-200 dark:border-stone-800 bg-white dark:bg-[#1c1815] px-4 py-3 space-y-2 text-xs font-semibold uppercase tracking-wider">
             <a href="#intro" onclick="toggleMobileMenu(false)" class="block py-2 text-stone-700 dark:text-stone-200 hover:text-warmClay-600">About</a>
@@ -2026,7 +2038,7 @@
         // Sliding Pill Course Filter Controls
         const filterButtons = document.querySelectorAll('.course-filter-btn');
         const filterIndicator = document.getElementById('filterIndicator');
-        const courseCards = document.querySelectorAll('.course-card');
+        let courseCards = document.querySelectorAll('.course-card');
 
         function moveFilterIndicator(activeBtn) {
             if (!activeBtn || !filterIndicator) return;
@@ -2099,6 +2111,387 @@
                 toast.classList.remove('translate-y-0', 'opacity-100');
             }, 3000);
         }
+
+        /* =========================================
+           JSON-DRIVEN VIEWER + SECURE OWNER EDITOR
+           ========================================= */
+        const WORKER_ORIGIN = 'https://portfolio-auth.khine1532004.workers.dev';
+        const OWNER_SESSION_KEY = 'portfolio_worker_session';
+        const portfolioPanels = {
+            courses: 'panel-academics',
+            experience: 'panel-experience',
+            diplomas: 'panel-certifications'
+        };
+        const portfolioMounts = {};
+        let portfolioData = null;
+        let ownerMode = false;
+        let ownerSessionCredential = sessionStorage.getItem(OWNER_SESSION_KEY) || '';
+        let authPopup = null;
+
+        function escapePortfolioText(value) {
+            return String(value || '').replace(/[&<>"']/g, (character) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function portfolioPdfUrl(path) {
+            return path.split('/').map(encodeURIComponent).join('/');
+        }
+
+        function createPortfolioMounts() {
+            Object.entries(portfolioPanels).forEach(([category, panelId]) => {
+                const panel = document.getElementById(panelId);
+                if (!panel) return;
+                while (panel.children.length > 1) {
+                    panel.removeChild(panel.lastElementChild);
+                }
+                const mount = document.createElement('div');
+                mount.id = `portfolio-mount-${category}`;
+                mount.className = 'space-y-5';
+                mount.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="max-w-3xl text-[11px] text-stone-500 dark:text-stone-400">
+                            Locking hides an item in the public portfolio UI only. GitHub Pages and its PDF files remain public; do not put private information here.
+                        </p>
+                        <button type="button" data-action="add-item" data-category="${category}" class="owner-only hidden shrink-0 px-4 py-2 rounded-xl bg-warmClay-600 hover:bg-warmClay-700 text-white text-xs font-bold uppercase tracking-wider transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Add Item
+                        </button>
+                    </div>
+                    <div class="portfolio-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-category="${category}">
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Loading portfolio data…</p>
+                    </div>`;
+                panel.appendChild(mount);
+                portfolioMounts[category] = mount;
+            });
+        }
+
+        function ownerFields(item, category) {
+            if (!ownerMode) return '';
+            const fields = [
+                ['tag', 'Label'],
+                ['title', 'Title'],
+                ['subtitle', 'Subtitle'],
+                ['description', 'Description'],
+                ['details', 'Details']
+            ];
+            return `
+                <form data-edit-form data-id="${escapePortfolioText(item.id)}" data-category="${category}" class="mt-5 pt-4 border-t border-linen-200 dark:border-stone-700 space-y-2">
+                    ${fields.map(([name, label]) => {
+                        const isLong = name === 'description' || name === 'details';
+                        const control = isLong
+                            ? `<textarea name="${name}" rows="${name === 'details' ? 3 : 4}" maxlength="3000" class="w-full rounded-lg border border-linen-200 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-800 dark:text-stone-200">${escapePortfolioText(item[name])}</textarea>`
+                            : `<input name="${name}" value="${escapePortfolioText(item[name])}" maxlength="${name === 'title' ? 240 : name === 'subtitle' ? 300 : 160}" ${name === 'title' ? 'required' : ''} class="w-full rounded-lg border border-linen-200 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-800 dark:text-stone-200">`;
+                        return `<label class="block space-y-1 text-[10px] font-semibold text-stone-600 dark:text-stone-300"><span>${label}</span>${control}</label>`;
+                    }).join('')}
+                    <button type="submit" class="w-full rounded-lg bg-stone-800 px-3 py-2 text-xs font-bold text-white transition hover:bg-stone-700 dark:bg-stone-700 dark:hover:bg-stone-600">Save text changes</button>
+                    <div class="space-y-2 rounded-xl bg-linen-50 dark:bg-stone-900 p-3">
+                        <label class="block text-[10px] font-semibold text-stone-600 dark:text-stone-300">Upload PDF (max 8 MiB)
+                            <input type="file" data-pdf-file accept="application/pdf,.pdf" class="mt-1 block w-full text-[11px]">
+                        </label>
+                        <button type="button" data-action="upload-pdf" data-id="${escapePortfolioText(item.id)}" class="w-full rounded-lg border border-warmClay-600 px-3 py-2 text-xs font-bold text-warmClay-700 hover:bg-warmClay-50 dark:text-warmClay-400 dark:hover:bg-stone-800">Upload PDF to uploads/</button>
+                        ${item.pdfPath ? `<button type="button" data-action="delete-pdf" data-id="${escapePortfolioText(item.id)}" class="w-full rounded-lg border border-red-300 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950">Delete PDF</button>` : ''}
+                    </div>
+                    <button type="button" data-action="toggle-lock" data-id="${escapePortfolioText(item.id)}" data-locked="${item.locked ? 'true' : 'false'}" class="w-full rounded-lg border border-linen-200 dark:border-stone-700 px-3 py-2 text-xs font-bold text-stone-700 dark:text-stone-200">
+                        ${item.locked ? 'Unlock item for public view' : 'Lock item (hide from public UI)'}
+                    </button>
+                </form>`;
+        }
+
+        function portfolioCard(item, category) {
+            const title = escapePortfolioText(item.title);
+            const subtitle = escapePortfolioText(item.subtitle);
+            const description = escapePortfolioText(item.description);
+            const details = escapePortfolioText(item.details).replace(/\n/g, '<br>');
+            const tag = escapePortfolioText(item.tag);
+            const pdfUrl = item.pdfPath ? portfolioPdfUrl(item.pdfPath) : '';
+            const status = item.pdfPath ? 'PDF available' : item.status === 'upcoming' ? 'Upcoming' : 'No PDF attached';
+            const availability = item.pdfPath ? 'available' : 'upcoming';
+            const locked = item.locked && ownerMode;
+            const cardStyle = locked
+                ? 'border border-dashed border-stone-300 dark:border-stone-700 opacity-70'
+                : item.status === 'upcoming'
+                    ? 'border border-dashed border-stone-300 dark:border-stone-700'
+                    : 'border-2 border-warmClay-500/50';
+            const preview = pdfUrl ? `
+                <div class="mt-4 rounded-2xl overflow-hidden border border-linen-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                    <div class="relative w-full aspect-[4/3]">
+                        <object data="${pdfUrl}" type="application/pdf" class="absolute inset-0 h-full w-full">
+                            <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="p-4 text-sm text-warmClay-700 underline">Open PDF</a>
+                        </object>
+                    </div>
+                </div>` : '';
+            const pdfActions = item.pdfPath ? `
+                <div class="mt-4 space-y-2">
+                    <button type="button" data-action="view-pdf" data-title="${title}" data-path="${escapePortfolioText(item.pdfPath)}" class="w-full rounded-xl bg-warmClay-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-warmClay-700">
+                        <i class="fa-solid fa-expand mr-1"></i> View PDF / Full Screen
+                    </button>
+                    <div class="text-center"><a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 underline hover:text-warmClay-600">Open PDF in new tab</a></div>
+                </div>` : `<p class="mt-4 text-[11px] text-stone-500 dark:text-stone-400">No PDF attached.</p>`;
+            return `
+                <article class="course-card rounded-3xl p-6 bg-white dark:bg-[#1c1815] shadow-sm flex flex-col justify-between relative overflow-hidden group ${cardStyle}" data-status="${availability}" data-locked="${item.locked ? 'true' : 'false'}">
+                    <div class="accent-bar absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-warmClay-600 via-[#d99b26] to-[#2e7d6b]"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-block rounded-md bg-warmClay-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-warmClay-700 dark:bg-stone-800 dark:text-warmClay-400">${tag || 'Portfolio item'}</span>
+                            <span class="shrink-0 rounded-full ${item.status === 'available' ? 'bg-emerald-600' : 'bg-stone-500'} px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white">${status}</span>
+                        </div>
+                        ${locked ? '<p class="mt-3 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400"><i class="fa-solid fa-lock mr-1"></i>Hidden from public view</p>' : ''}
+                        <h4 class="mt-3 text-base font-bold leading-snug text-stone-900 dark:text-white">${title}</h4>
+                        ${subtitle ? `<p class="mt-1 text-xs font-semibold text-warmClay-700 dark:text-warmClay-400">${subtitle}</p>` : ''}
+                        ${description ? `<p class="mt-2 text-xs leading-relaxed text-stone-600 dark:text-stone-400">${description}</p>` : ''}
+                        ${details ? `<div class="mt-4 rounded-xl border border-linen-200 bg-linen-50 p-3 text-[11px] leading-relaxed text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">${details}</div>` : ''}
+                        ${preview}
+                    </div>
+                    <div>${pdfActions}${ownerFields(item, category)}</div>
+                </article>`;
+        }
+
+        function renderPortfolio() {
+            if (!portfolioData) return;
+            Object.keys(portfolioPanels).forEach((category) => {
+                const mount = portfolioMounts[category];
+                if (!mount) return;
+                const records = portfolioData[category].filter((item) => ownerMode || !item.locked);
+                const grid = mount.querySelector('.portfolio-card-grid');
+                const addButton = mount.querySelector('[data-action="add-item"]');
+                addButton.classList.toggle('hidden', !ownerMode);
+                grid.innerHTML = records.length
+                    ? records.map((item) => portfolioCard(item, category)).join('')
+                    : '<p class="col-span-full rounded-2xl border border-dashed border-linen-200 p-6 text-sm text-stone-500 dark:border-stone-700 dark:text-stone-400">No public items in this section yet.</p>';
+            });
+            courseCards = document.querySelectorAll('#portfolio-mount-courses .course-card');
+            const visibleCourses = portfolioData.courses.filter((item) => ownerMode || !item.locked);
+            const availableCount = visibleCourses.filter((item) => Boolean(item.pdfPath)).length;
+            const filterAll = document.querySelector('.course-filter-btn[data-filter="all"]');
+            const filterAvailable = document.querySelector('.course-filter-btn[data-filter="available"]');
+            const filterUpcoming = document.querySelector('.course-filter-btn[data-filter="upcoming"]');
+            if (filterAll) filterAll.textContent = `All (${visibleCourses.length})`;
+            if (filterAvailable) filterAvailable.textContent = `Available (${availableCount})`;
+            if (filterUpcoming) filterUpcoming.textContent = `Upcoming (${visibleCourses.length - availableCount})`;
+            defaultLabels.academics = `Click to View Courses (${visibleCourses.length})`;
+            const courseLabel = document.querySelector('#block-academics .block-cta-label');
+            if (courseLabel && activeCategory !== 'academics') courseLabel.textContent = defaultLabels.academics;
+            document.querySelectorAll('.course-filter-btn').forEach((button) => {
+                const activeFilter = document.querySelector('.course-filter-btn.text-white')?.dataset.filter || 'all';
+                courseCards.forEach((card) => card.classList.toggle('hidden', activeFilter !== 'all' && card.dataset.status !== activeFilter));
+            });
+        }
+
+        function updateOwnerMode(login) {
+            ownerMode = login === 'khine1532004-arch';
+            document.getElementById('ownerModeStatus').textContent = ownerMode ? `Owner Edit Mode · ${login}` : 'Viewer Mode';
+            document.getElementById('ownerSignIn').classList.toggle('hidden', ownerMode);
+            document.getElementById('ownerSignOut').classList.toggle('hidden', !ownerMode);
+            renderPortfolio();
+        }
+
+        async function portfolioApi(path, options = {}) {
+            if (!ownerSessionCredential) throw new Error('Owner sign-in is required.');
+            const response = await fetch(`${WORKER_ORIGIN}${path}`, {
+                ...options,
+                headers: {
+                    'Authorization': `Bearer ${ownerSessionCredential}`,
+                    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+                    ...(options.headers || {})
+                },
+                cache: 'no-store'
+            });
+            const result = await response.json().catch(() => ({}));
+            if (response.status === 401) {
+                ownerSessionCredential = '';
+                sessionStorage.removeItem(OWNER_SESSION_KEY);
+                updateOwnerMode('');
+            }
+            if (!response.ok) throw new Error(result.error || 'The portfolio update failed.');
+            return result;
+        }
+
+        async function verifyOwnerSession() {
+            if (!ownerSessionCredential) return;
+            try {
+                const session = await portfolioApi('/api/session');
+                if (session.login !== 'khine1532004-arch') throw new Error('This GitHub account is not authorized.');
+                updateOwnerMode(session.login);
+            } catch (error) {
+                ownerSessionCredential = '';
+                sessionStorage.removeItem(OWNER_SESSION_KEY);
+                updateOwnerMode('');
+                triggerToast(error.message);
+            }
+        }
+
+        function encodeFileBase64(file) {
+            return file.arrayBuffer().then((buffer) => {
+                const bytes = new Uint8Array(buffer);
+                let binary = '';
+                for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+                    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+                }
+                return btoa(binary);
+            });
+        }
+
+        async function handlePortfolioAction(event) {
+            const button = event.target.closest('[data-action]');
+            if (!button) return;
+            const action = button.dataset.action;
+            if (action === 'view-pdf') {
+                openBookModal(button.dataset.title, portfolioPdfUrl(button.dataset.path), 'Portfolio PDF');
+                return;
+            }
+            if (action === 'add-item') {
+                try {
+                    const result = await portfolioApi('/api/portfolio/items', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            category: button.dataset.category,
+                            item: { tag: 'New item', title: 'New item', subtitle: '', description: '', details: '' }
+                        })
+                    });
+                    portfolioData = result.portfolio;
+                    renderPortfolio();
+                    triggerToast('New item added. Edit its text and save.');
+                } catch (error) {
+                    triggerToast(error.message);
+                }
+                return;
+            }
+
+            const record = Object.values(portfolioData || {}).flat().find((item) => item && item.id === button.dataset.id);
+            if (!record) return;
+            if (action === 'toggle-lock') {
+                try {
+                    const result = await portfolioApi(`/api/portfolio/items/${encodeURIComponent(record.id)}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({ locked: !record.locked })
+                    });
+                    portfolioData = result.portfolio;
+                    renderPortfolio();
+                    triggerToast(record.locked ? 'Item unlocked for public view.' : 'Item hidden from public view.');
+                } catch (error) {
+                    triggerToast(error.message);
+                }
+            } else if (action === 'upload-pdf') {
+                const file = button.closest('article')?.querySelector('[data-pdf-file]')?.files?.[0];
+                if (!file) {
+                    triggerToast('Choose a PDF before uploading.');
+                    return;
+                }
+                if (file.size > 8 * 1024 * 1024 || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) {
+                    triggerToast('Choose a PDF no larger than 8 MiB.');
+                    return;
+                }
+                button.disabled = true;
+                try {
+                    const contentBase64 = await encodeFileBase64(file);
+                    const result = await portfolioApi(`/api/portfolio/items/${encodeURIComponent(record.id)}/pdf`, {
+                        method: 'POST',
+                        body: JSON.stringify({ filename: file.name, contentBase64 })
+                    });
+                    portfolioData = result.portfolio;
+                    renderPortfolio();
+                    triggerToast('PDF uploaded. Item is now available and unlocked.');
+                } catch (error) {
+                    triggerToast(error.message);
+                    button.disabled = false;
+                }
+            } else if (action === 'delete-pdf') {
+                if (!record.pdfSha || !window.confirm('Delete this PDF from the GitHub repository and clear every portfolio reference to it?')) return;
+                try {
+                    const result = await portfolioApi(`/api/portfolio/items/${encodeURIComponent(record.id)}/pdf`, {
+                        method: 'DELETE',
+                        body: JSON.stringify({ sha: record.pdfSha })
+                    });
+                    portfolioData = result.portfolio;
+                    renderPortfolio();
+                    triggerToast('PDF deleted and its portfolio references cleared.');
+                } catch (error) {
+                    triggerToast(error.message);
+                }
+            }
+        }
+
+        document.getElementById('ownerSignIn').addEventListener('click', () => {
+            authPopup = window.open(`${WORKER_ORIGIN}/auth`, 'portfolio-owner-auth', 'popup,width=600,height=720');
+            if (!authPopup) triggerToast('Allow pop-ups to sign in to Owner Edit Mode.');
+        });
+
+        window.addEventListener('message', async (event) => {
+            if (event.origin !== WORKER_ORIGIN || event.source !== authPopup ||
+                !event.data || event.data.type !== 'authorizing:github') return;
+            event.source.postMessage({ type: 'authorizing:github', step: 'ack' }, WORKER_ORIGIN);
+            authPopup = null;
+            if (event.data.step === 'error') {
+                triggerToast(event.data.error || 'GitHub sign-in failed.');
+                return;
+            }
+            if (event.data.step !== 'credential' || typeof event.data.credential !== 'string') return;
+            ownerSessionCredential = event.data.credential;
+            sessionStorage.setItem(OWNER_SESSION_KEY, ownerSessionCredential);
+            await verifyOwnerSession();
+        });
+
+        document.getElementById('ownerSignOut').addEventListener('click', async () => {
+            try {
+                await portfolioApi('/api/logout', { method: 'POST' });
+                triggerToast('Owner session revoked.');
+            } catch (error) {
+                triggerToast(error.message);
+            } finally {
+                ownerSessionCredential = '';
+                sessionStorage.removeItem(OWNER_SESSION_KEY);
+                updateOwnerMode('');
+            }
+        });
+
+        document.getElementById('portfolio-hub').addEventListener('submit', async (event) => {
+            const form = event.target.closest('[data-edit-form]');
+            if (!form) return;
+            event.preventDefault();
+            const values = Object.fromEntries(new FormData(form).entries());
+            const saveButton = form.querySelector('[type="submit"]');
+            saveButton.disabled = true;
+            try {
+                const result = await portfolioApi(`/api/portfolio/items/${encodeURIComponent(form.dataset.id)}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(values)
+                });
+                portfolioData = result.portfolio;
+                renderPortfolio();
+                triggerToast('Portfolio text saved to main.');
+            } catch (error) {
+                triggerToast(error.message);
+                saveButton.disabled = false;
+            }
+        });
+
+        document.getElementById('portfolio-hub').addEventListener('click', handlePortfolioAction);
+
+        async function loadPortfolioData() {
+            createPortfolioMounts();
+            try {
+                const response = await fetch('./data/portfolio.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error(`Portfolio data request failed (${response.status}).`);
+                portfolioData = await response.json();
+                if (!portfolioData || !['courses', 'diplomas', 'experience'].every((key) => Array.isArray(portfolioData[key]))) {
+                    throw new Error('Portfolio data has an invalid structure.');
+                }
+                renderPortfolio();
+                await verifyOwnerSession();
+            } catch (error) {
+                Object.values(portfolioMounts).forEach((mount) => {
+                    const grid = mount.querySelector('.portfolio-card-grid');
+                    grid.innerHTML = `<p class="col-span-full rounded-2xl border border-red-200 p-5 text-sm text-red-700 dark:border-red-900 dark:text-red-300">${escapePortfolioText(error.message)}</p>`;
+                });
+                console.error('Portfolio data could not be loaded.', error);
+            }
+        }
+
+        loadPortfolioData();
     </script>
 </body>
 </html>
