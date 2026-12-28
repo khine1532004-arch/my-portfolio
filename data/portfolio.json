@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "course-soe103",
+      "tag": "SOe103",
+      "title": "Inclusive education and intercultural education",
+      "subtitle": "Journal: Inclusive & Intercultural Education (SOe103): Reflective Learning Journal",
+      "description": "Foundations of inclusive pedagogy, barrier identification, intercultural dialogue, and equity frameworks.",
+      "details": "Contents: Learning Competencies, Research Artifacts & Evidence, Personal Reflection, Future Application\nInstructors: Dr. Zdeněk Janík, Dr. Jozef Miškolci, Dr. Markéta Košatková",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "sJournal.pdf",
+      "pdfSha": "e9593bdd797b8c90319659e6313a7d885f5565cc"
+    },
+    {
+      "id": "course-soe104",
+      "tag": "SOe104",
+      "title": "School and educational institution",
+      "subtitle": "Journal: School and Institution: Reflective Field Trip Diary",
+      "description": "Exploration of school systems, institutional environments, and classroom diversity through direct observation visits across local educational centers.",
+      "details": "Contents: Observational Competencies, Field Trip Diary Artifacts, Reflective Notes, Future Application",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "School & Institutions Journal.pdf",
+      "pdfSha": "c1c42cc6d1cf1865b208ac3668dedcdfbe23eaaf"
+    },
+    {
+      "id": "course-theory-methodology",
+      "tag": "Upcoming course",
+      "title": "Theory and Methodology of Education",
+      "subtitle": "",
+      "description": "Instructional methodology, lesson design, and curriculum adaptation for diverse learners.",
+      "details": "Planned Contents: Pedagogical Competencies, Lesson Artifacts, Personal Reflection",
+      "status": "upcoming",
+      "locked": false,
+      "pdfPath": "",
+      "pdfSha": ""
+    }
+  ],
+  "diplomas": [
+    {
+      "id": "tefl-certificate",
+      "tag": "Teaching Qualification",
+      "title": "TEFL Certificate (Teaching English as a Foreign Language)",
+      "subtitle": "Completed certification",
+      "description": "Completed certification in Teaching English as a Foreign Language (TEFL), covering lesson planning, classroom management, communicative language teaching, and grammar and vocabulary instruction for non-native English learners.",
+      "details": "Key competencies: Communicative ESL/EFL lesson planning & delivery; classroom management & learner engagement strategies; supporting multilingual learners across proficiency levels.",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "tefl-certificate.pdf",
+      "pdfSha": "72c3cca36a155d45e01b04f9952fa344dc1a56cb"
+    },
+    {
+      "id": "early-childhood-development",
+      "tag": "Verified Online Course Certificate",
+      "title": "Introduction to Early Childhood Development",
+      "subtitle": "Full certificate of completion",
+      "description": "Earned a full certificate of completion in Introduction to Early Childhood Development, covering cognitive, social, emotional, and physical developmental milestones in early childhood, responsive caregiving, and supportive early learning environments.",
+      "details": "Key competencies: Early childhood cognitive, emotional & social growth; play-based learning & nurturing developmental environments; early identification of diverse developmental needs.",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "ecd-certificate.pdf",
+      "pdfSha": "36f96447cc531b9232873518365aff5f9fcf94ce"
+    },
+    {
+      "id": "computer-science-degree",
+      "tag": "Online Degree Program",
+      "title": "Bachelor in Computer Science (Online)",
+      "subtitle": "University of the People · Ongoing",
+      "description": "Pursuing an online Bachelor in Computer Science at University of the People on a full scholarship, building core foundations in computer science, programming, algorithms, and software systems.",
+      "details": "Institution: University of the People\nFormat: Online Degree Program\nScholarship: Full Scholarship\nDiploma available upon graduation.",
+      "status": "upcoming",
+      "locked": false,
+      "pdfPath": "",
+      "pdfSha": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "thailand-english-teacher",
+      "tag": "Thailand · Primary & Middle School",
+      "title": "English Teacher (Primary & Middle School Students)",
+      "subtitle": "Journal: Teaching Journey in Thailand: Reflective Experience Journal",
+      "description": "Taught English courses to primary and middle school students in Thailand, planning engaging, age-appropriate lessons, encouraging active participation, and supporting young learners across different language proficiency levels.",
+      "details": "Key focus areas: Interactive games, movement & joyful classroom routines; overcoming language barriers with non-native beginners; supporting mixed-age groups & positive peer behavior.",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "thailand-journal.pdf",
+      "pdfSha": "333e679367972b06e51aac73f854c05a3c87947b"
+    },
+    {
+      "id": "ged-instructor",
+      "tag": "Online Instruction · GED",
+      "title": "Online GED Classes Instructor",
+      "subtitle": "Journal: Teaching Journey as a GED Instructor: Reflective Experience Journal",
+      "description": "Taught GED preparation classes online, guiding students remotely through structured exam preparation, comprehension skills, and academic problem-solving while adapting teaching methods for supportive virtual classrooms.",
+      "details": "Key focus areas: Interactive online lesson delivery & exam readiness; personalized learner feedback & academic mentoring; supporting students from diverse educational paths.",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "ged-journal.pdf",
+      "pdfSha": "275c9b34ebd93b040b5ec514173914a7bf5474cf"
+    },
+    {
+      "id": "school-observation-soe104",
+      "tag": "University Field Observation · Brno (SOe104)",
+      "title": "School & Educational Institution Visits (SOe104)",
+      "subtitle": "Masaryk University EDI Degree",
+      "description": "Conducted structured classroom and institutional observations across local educational centers in Brno as part of Masaryk University coursework, examining how teachers support diverse learners, adapt school environments, and foster inclusive classroom climates.",
+      "details": "Classroom Observation · Institutional Analysis",
+      "status": "available",
+      "locked": false,
+      "pdfPath": "School & Institutions Journal.pdf",
+      "pdfSha": "c1c42cc6d1cf1865b208ac3668dedcdfbe23eaaf"
+    },
+    {
+      "id": "teaching-assistant-practicum",
+      "tag": "Future Upcoming Practicum",
+      "title": "Teaching Assistant Tutoring & Classroom Practice",
+      "subtitle": "",
+      "description": "Hands-on classroom assistance, peer tutoring, and inclusive learner support practicums will be unlocked and documented here once completed.",
+      "details": "",
+      "status": "upcoming",
+      "locked": false,
+      "pdfPath": "",
+      "pdfSha": ""
+    },
+    {
+      "id": "international-teaching-coil",
+      "tag": "Future Upcoming Practicum",
+      "title": "International Teaching Practice & COIL Projects",
+      "subtitle": "",
+      "description": "Cross-cultural teaching placements and Collaborative Online International Learning (COIL) reflections will appear here as coursework progresses.",
+      "details": "",
+      "status": "upcoming",
+      "locked": false,
+      "pdfPath": "",
+      "pdfSha": ""
+    },
+    {
+      "id": "counseling-ngo-experience",
+      "tag": "Future Upcoming Practicum",
+      "title": "Counseling, HR & NGO Field Experiences",
+      "subtitle": "",
+      "description": "Volunteering, student mentoring, organizational internships, and community outreach experiences will be unlocked here in upcoming semesters.",
+      "details": "",
+      "status": "upcoming",
+      "locked": false,
+      "pdfPath": "",
+      "pdfSha": ""
+    }
+  ]
+}
